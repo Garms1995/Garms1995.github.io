@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0eeea;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1a1917;
+    --muted: #8a8680;
+    --accent1: #1a6b3c;
+    --accent2: #1a4f7a;
+    --accent1-dim: rgba(26,107,60,0.06);
+    --accent2-dim: rgba(26,79,122,0.06);
+    --mono: 'DM Mono', monospace;
+    --serif: 'Instrument Serif', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* grid lines background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .eyebrow span {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--muted);
+    vertical-align: middle;
+    margin-right: 10px;
+    position: relative;
+    top: -1px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent1);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  /* ---- NAV DOTS ---- */
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 36px;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border2);
+    transition: background 0.2s;
+  }
+
+  .nav-dot.active { background: var(--accent1); }
+
+  /* ---- PROJECTS ---- */
+  .projects {
+    padding: 64px 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 36px;
+    margin-bottom: 2px;
+    background: var(--surface);
+    transition: border-color 0.25s, background 0.25s;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .project-card.quorum::before { background: var(--accent1); }
+  .project-card.crypto::before { background: var(--accent2); }
+
+  .project-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+
+  .project-card.quorum:hover::before { opacity: 1; }
+  .project-card.crypto:hover::before { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .project-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .project-card.quorum .project-icon {
+    background: var(--accent1-dim);
+    border: 1px solid rgba(26,107,60,0.18);
+    color: var(--accent1);
+  }
+
+  .project-card.crypto .project-icon {
+    background: var(--accent2-dim);
+    border: 1px solid rgba(26,79,122,0.18);
+    color: var(--accent2);
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .project-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: rgba(26,25,23,0.65);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    border-left: 1px solid var(--border2);
+    padding-left: 16px;
+  }
+
+  /* features list */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .feature-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .quorum .feature-dot { background: var(--accent1); }
+  .crypto .feature-dot { background: var(--accent2); }
+
+  /* stack pills */
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pill {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    background: transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .project-card.quorum:hover .pill { color: var(--accent1); border-color: rgba(26,107,60,0.25); }
+  .project-card.crypto:hover .pill  { color: var(--accent2); border-color: rgba(26,79,122,0.25); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-link {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--text); border-color: var(--text); }
+
+  /* fade-in on scroll */
+  .project-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, background 0.25s;
+  }
+
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow"><span></span>Пет-проекты</p>
+    <h1>Что я<br><em>построил.</em></h1>
+    <p class="subtitle">Самостоятельные проекты, написанные с нуля — от архитектуры до деплоя.</p>
+    <div class="nav-dots">
+      <div class="nav-dot active"></div>
+      <div class="nav-dot active"></div>
+      <div class="nav-dot"></div>
+    </div>
+  </header>
+
+  <section class="projects">
+    <p class="section-label">02 проекта</p>
+
+    <!-- QUORUM -->
+    <article class="project-card quorum">
+      <div class="project-header">
+        <div class="project-icon">◈</div>
+        <div>
+          <h2 class="project-name">Quorum</h2>
+          <p class="project-tagline">AI Operating System</p>
+        </div>
+      </div>
+      <p class="project-desc">
+        Платформа для управления командой специализированных AI-агентов. Каждый агент имеет роль и контекст — аналитик, разработчик, стратег. Оркестратор маршрутизирует задачи, агенты видят ответы друг друга в мультиагентном чате и совместно работают над проектами.
+      </p>
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>Умный оркестратор — маршрутизация задач между агентами</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>Мультиагентный чат с общим контекстом</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>75+ автотестов, TDD-разработка бэкенда</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>REST API — полный CRUD для агентов, чатов и проектов</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="pill">Python</span>
+        <span class="pill">FastAPI</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">React</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Claude API</span>
+      </div>
+    </article>
+
+    <!-- CRYPTOLENS -->
+    <article class="project-card crypto">
+      <div class="project-header">
+        <div class="project-icon">◎</div>
+        <div>
+          <h2 class="project-name">CryptoLens</h2>
+          <p class="project-tagline">Аналитическая платформа криптовалютного рынка</p>
+        </div>
+      </div>
+      <p class="project-desc">
+        Аналитическая платформа для BTC/USDT с самообучающейся моделью прогнозирования. Система из 5 независимых микросервисов рассчитывает 8 технических индикаторов, взвешивает их голоса и выдаёт прогноз с уровнем уверенности — автоматически пересчитывая веса на основе точности прошлых предсказаний.
+      </p>
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>8 индикаторов: RSI, MACD, Bollinger, EMA, S/R, Volume Profile и др.</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>Взвешенное голосование с прогнозом направления и уверенностью</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>Самообучение: веса пересчитываются по точности прогнозов</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <span>5 микросервисов + APScheduler + кэш Supabase TTL 2h</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="pill">Python 3.11</span>
+        <span class="pill">FastAPI</span>
+        <span class="pill">pandas</span>
+        <span class="pill">Supabase</span>
+        <span class="pill">Docker Compose</span>
+        <span class="pill">TradingView Charts</span>
+      </div>
+    </article>
+
+  </section>
+
+  <footer>
+    <span class="footer-note">© 2025 — Портфолио проектов</span>
+    <a href="https://github.com" class="footer-link" target="_blank">github.com/username →</a>
+  </footer>
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.project-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => io.observe(c));
+</script>
+
+</body>
+</html>
